@@ -1,0 +1,79 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Services
+@model DeleteServiceModalVM
+
+<div class="w-[380px] max-w-full overflow-hidden rounded-xl bg-white shadow-xl border border-[#e6e9ee]">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[#f0f2f4]">
+        <h3 class="text-lg font-bold text-[#111418]">
+            Hizmeti Sil
+        </h3>
+
+        <button type="button"
+                data-modal-close
+                class="flex size-8 items-center justify-center rounded-full
+                       text-[#617589] hover:bg-[#f0f2f4] hover:text-[#111418] transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="px-6 py-5">
+        <p class="text-sm text-[#617589] leading-relaxed">
+            <span class="font-semibold text-[#111418]">
+                "@Model.ServiceName"
+            </span>
+            adlı hizmeti silmek istediğinize emin misiniz?
+            <br />
+            <span class="text-red-600 font-medium">
+                Bu işlem geri alınamaz.
+            </span>
+        </p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex items-center justify-end gap-3 px-6 py-4 bg-[#f8f9fa] border-t border-[#f0f2f4]">
+
+        <button type="button"
+                data-modal-close
+                class="rounded-lg px-4 py-2 text-sm font-bold
+                       text-[#617589] hover:bg-white hover:text-[#111418] transition-colors">
+            Vazgeç
+        </button>
+
+        <form id="deleteServiceForm"
+              asp-action="Delete"
+              asp-controller="Services"
+              method="post">
+
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ServiceId" />
+
+            <button type="submit"
+                    class="rounded-lg bg-red-500 px-5 py-2 text-sm font-bold text-white
+                           shadow-sm hover:bg-red-600 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+                Sil
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('deleteServiceForm')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const form = e.target;
+
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            window.location.reload();
+        }
+    });
+</script>

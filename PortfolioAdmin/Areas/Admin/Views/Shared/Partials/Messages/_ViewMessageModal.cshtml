@@ -1,0 +1,82 @@
+﻿@model PortfolioAdmin.Areas.Admin.Models.ViewModels.Messages.MessageDetailVM
+@{
+    Layout = null;
+
+    // Avatar initials
+    var initials = "";
+    if (!string.IsNullOrWhiteSpace(Model?.SenderName))
+    {
+        var parts = Model.SenderName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        initials = string.Join("", parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+    }
+
+    // 🔥 Mesaj içeriğini satır satır temizle (ASIL ÇÖZÜM)
+    var content = string.Join("\n",
+        (Model?.Content ?? "")
+            .Replace("\r\n", "\n")
+            .Split('\n')
+            .Select(line => line.TrimStart())
+    );
+}
+
+<div class="bg-white w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+
+    <!-- Header -->
+    <div class="px-6 py-4 border-b border-[#e6edf2] flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-blue-50 text-primary flex items-center justify-center font-bold text-lg">
+                @(string.IsNullOrWhiteSpace(initials) ? "—" : initials)
+            </div>
+
+            <div>
+                <h3 class="font-bold text-[#111418] leading-tight">
+                    @Model.SenderName
+                </h3>
+                <p class="text-sm text-[#617589]">
+                    @Model.SenderEmail
+                </p>
+            </div>
+        </div>
+
+        <button type="button"
+                class="p-2 text-[#617589] hover:text-[#111418] transition-colors rounded-full hover:bg-[#f5f8fa]"
+                onclick="document.getElementById('messageModalContainer')?.classList.add('hidden')">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-8 overflow-y-auto">
+
+        <div class="flex items-center justify-between mb-6">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-primary border border-[#e6edf2]">
+                Mesaj
+            </span>
+
+            <div class="text-right">
+                <p class="text-[10px] uppercase tracking-wider font-bold text-[#9aa7b2] mb-0.5">
+                    Alınma Tarihi
+                </p>
+                <p class="text-sm text-[#617589] font-medium">
+                    @Model.DateReceived.ToString("dd MMMM yyyy HH:mm")
+                </p>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-extrabold text-[#111418] mb-6">
+            @Model.Subject
+        </h2>
+
+        <!-- ✅ CONTENT -->
+
+        <div class="max-w-none">
+            <div class="w-full block text-[#111418] leading-relaxed bg-[#f5f8fa] p-6 rounded-xl border border-[#e6edf2] whitespace-pre-line"
+                 style="text-align:left !important;">
+                @Model.Content
+            </div>
+        </div>
+
+
+
+    </div>
+</div>

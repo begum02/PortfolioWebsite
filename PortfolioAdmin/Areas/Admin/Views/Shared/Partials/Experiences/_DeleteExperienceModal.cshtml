@@ -1,0 +1,61 @@
+﻿
+@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Experiences
+@model DeleteExperienceModalVM
+
+<form method="post" action="@Url.Action("Delete","Experiences")">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.ExperienceId" />
+
+    <div class="w-full max-w-md rounded-xl border border-[#dbe0e6] bg-white shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-[#f0f2f4]">
+            <h3 class="text-lg font-bold text-[#111418]">
+                Deneyimi Sil
+            </h3>
+
+            <button type="button"
+                    data-modal-close
+                    class="flex size-8 items-center justify-center rounded-full
+                           text-[#617589] hover:bg-[#f0f2f4] hover:text-[#111418] transition">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+            <p class="text-sm text-[#617589] leading-relaxed">
+                <span class="font-semibold text-[#111418]">
+                    “@Model.ExperienceTitle”
+                </span>
+                adlı deneyimi silmek istediğinize emin misiniz?
+                <br /><br />
+                <span class="font-semibold text-red-600">
+                    Bu işlem geri alınamaz.
+                </span>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center justify-end gap-3 px-6 py-4 bg-[#f8f9fa] border-t border-[#f0f2f4]">
+
+            <button type="button"
+                    data-modal-close
+                    class="flex items-center justify-center rounded-lg
+                           border border-[#dbe0e6] bg-white px-4 py-2
+                           text-sm font-medium text-[#111418]
+                           hover:bg-[#f0f2f4] transition">
+                Vazgeç
+            </button>
+
+            <button type="submit"
+                    class="flex items-center justify-center rounded-lg
+                           bg-red-500 px-4 py-2
+                           text-sm font-bold text-white
+                           hover:bg-red-600 shadow-sm transition">
+                Sil
+            </button>
+        </div>
+
+    </div>
+</form>

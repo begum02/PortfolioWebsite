@@ -1,0 +1,91 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Services
+@model ServiceFormModalVM
+
+<div class="w-[400px] max-w-full m-4 overflow-hidden rounded-xl bg-white shadow-xl border border-[#e6e9ee]">
+
+    <form id="serviceForm"
+          asp-action="Save"
+          asp-controller="Services"
+          method="post">
+
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ServiceId" />
+
+        <!-- HEADER -->
+        <div class="px-6 py-4 border-b border-[#f0f2f4] flex items-center justify-between">
+            <h3 class="text-lg font-bold text-[#111418]">
+                @(Model.ServiceId == 0 ? "Yeni Hizmet Ekle" : "Hizmeti Düzenle")
+            </h3>
+
+            <button type="button" data-modal-close
+                    class="flex size-8 items-center justify-center rounded-full
+                           text-[#617589] hover:bg-[#f0f2f4] hover:text-[#111418] transition-colors">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="px-6 py-6 space-y-5">
+
+            <!-- Service Name -->
+            <div class="space-y-1.5">
+                <label class="block text-sm font-medium text-[#111418]">
+                    Hizmet Adı
+                </label>
+
+                <input asp-for="ServiceName"
+                       class="w-full rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm text-[#111418]
+                              placeholder-[#9ca3af] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                       placeholder="Örn: Web Geliştirme" />
+
+                <span asp-validation-for="ServiceName" class="text-sm text-red-600"></span>
+            </div>
+
+            <!-- Service Description -->
+            <div class="space-y-1.5">
+                <label class="block text-sm font-medium text-[#111418]">
+                    Hizmet Açıklaması
+                </label>
+
+                <textarea asp-for="ServiceDescription"
+                          rows="3"
+                          class="w-full resize-none rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm text-[#111418]
+                                 placeholder-[#9ca3af] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                          placeholder="Hizmeti kısaca açıklayın..."></textarea>
+            </div>
+
+            <!-- Status Toggle -->
+            <div class="space-y-2">
+                <label class="block text-sm font-medium text-[#111418]">
+                    Durum
+                </label>
+
+                <label class="inline-flex items-center gap-3">
+                    <input asp-for="IsActive" type="checkbox"
+                           class="h-4 w-4 rounded border-[#dbe0e6] text-primary focus:ring-2 focus:ring-primary/20" />
+                    <span class="text-sm font-medium text-[#111418]">
+                        Aktif
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="px-6 py-4 bg-[#f8f9fa] border-t border-[#f0f2f4] flex items-center justify-end gap-3">
+            <button type="button" data-modal-close
+                    class="rounded-lg px-4 py-2 text-sm font-bold
+                           text-[#617589] hover:bg-white hover:text-[#111418] transition-colors">
+                Vazgeç
+            </button>
+
+            <button type="submit"
+                    class="rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white shadow-sm
+                           hover:bg-blue-600 transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                @(Model.ServiceId == 0 ? "Hizmeti Kaydet" : "Değişiklikleri Kaydet")
+            </button>
+        </div>
+    </form>
+</div>
+
+

@@ -1,0 +1,250 @@
+﻿@model PortfolioAdmin.Areas.Admin.Models.ViewModels.Experiences.ExperienceIndexVM
+
+@{
+    Layout = "_AdminLayout";
+
+    // ✅ Toplam süreyi Ay -> "X yıl Y ay" formatla
+    var totalMonths = Model?.TotalMonths ?? 0;
+    var years = totalMonths / 12;
+    var months = totalMonths % 12;
+
+    string totalDurationText;
+    if (totalMonths <= 0)
+    {
+        totalDurationText = "-";
+    }
+    else if (years > 0 && months > 0)
+    {
+        totalDurationText = $"{years} yıl {months} ay";
+    }
+    else if (years > 0)
+    {
+        totalDurationText = $"{years} yıl";
+    }
+    else
+    {
+        totalDurationText = $"{months} ay";
+    }
+
+    var hasCurrent = !(string.IsNullOrWhiteSpace(Model?.CurrentRoleTitle) || Model.CurrentRoleTitle == "-");
+}
+
+<div class="flex-1 overflow-y-auto bg-background-light p-4 md:p-8 lg:p-10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
+
+        <!-- Başlık -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <h2 class="text-3xl font-black tracking-tight text-[#111418] md:text-4xl">
+                    Deneyimler
+                </h2>
+                <p class="text-base font-normal text-[#617589]">
+                    Profesyonel yolculuğunuzu, rolleri ve çalışma geçmişinizi takip edin.
+                </p>
+            </div>
+
+            <button id="openAddExperienceBtn"
+                    class="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5
+                           text-sm font-bold text-white shadow-sm hover:bg-blue-600 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span>Yeni Deneyim Ekle</span>
+            </button>
+        </div>
+
+        <!-- İstatistik Kartları -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+            <!-- Toplam Süre -->
+            <div class="flex flex-col gap-2 rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-blue-50 text-primary">
+                        <span class="material-symbols-outlined">work_history</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">Toplam Süre</p>
+                </div>
+
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418]">
+                    @totalDurationText
+                </p>
+
+                <p class="text-sm text-[#617589]">
+                    @(Model.Experiences == null || Model.Experiences.Count == 0 ? "Henüz veri yok" : $"{Model.Experiences.Count} kayıt üzerinden")
+                </p>
+            </div>
+
+            <!-- Şirketler -->
+            <div class="flex flex-col gap-2 rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">Şirketler</p>
+                </div>
+
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418]">
+                    @Model.CompanyCount
+                </p>
+
+                <p class="text-sm text-[#617589]">
+                    Benzersiz şirket sayısı
+                </p>
+            </div>
+
+            <!-- Mevcut Pozisyon -->
+            <div class="flex flex-col gap-2 rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                        <span class="material-symbols-outlined">verified_user</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">Mevcut Pozisyon</p>
+                </div>
+
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418] overflow-hidden text-ellipsis whitespace-nowrap">
+                    @(hasCurrent? Model.CurrentRoleTitle: "-")
+                </p>
+
+                <p class="text-sm text-[#617589] overflow-hidden text-ellipsis whitespace-nowrap">
+                    @(hasCurrent? Model.CurrentCompanyName: "Mevcut pozisyon işaretlenmemiş")
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Tablo Kartı -->
+        <div class="flex flex-col overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-sm">
+
+            <!-- Tablo -->
+            <div class="overflow-x-auto bg-white">
+                <table class="w-full min-w-[900px] text-left">
+                    <thead class="bg-[#f8f9fa]">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Pozisyon &amp; Şirket
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Süre
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589] w-1/3">
+                                Açıklama
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Durum
+                            </th>
+                            <th class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                İşlemler
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-[#f0f2f4]">
+                        @foreach (var item in Model.Experiences ?? Enumerable.Empty<PortfolioAdmin.Data.ExperiencesTable>())
+                        {
+                            var initials =
+                            (string.IsNullOrWhiteSpace(item.CompanyName) ? "?" : item.CompanyName.Substring(0, 1).ToUpper()) +
+                            (string.IsNullOrWhiteSpace(item.RoleTitle) ? "?" : item.RoleTitle.Substring(0, 1).ToUpper());
+
+                            <tr class="group transition-colors hover:bg-[#fafbfc]">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-4">
+                                        <div class="flex size-12 flex-shrink-0 items-center justify-center rounded-lg
+                                                        bg-blue-50 text-primary font-bold text-base">
+                                            @initials
+                                        </div>
+
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-[#111418] text-base truncate">
+                                                @item.RoleTitle
+                                            </p>
+                                            <p class="text-sm text-[#617589] truncate">
+                                                @item.CompanyName
+                                            </p>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <p class="text-sm font-medium text-[#111418]">
+                                        @item.StartDate.ToString("MMM yyyy")
+                                        -
+                                        @(item.IsCurrent ? "Şu Anda" : (item.EndDate?.ToString("MMM yyyy") ?? "-"))
+                                    </p>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-[#617589] line-clamp-2">
+                                        @item.Description
+                                    </p>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    @if (item.IsCurrent)
+                                    {
+                                        <span class="inline-flex items-center rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700">
+                                            Güncel
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="inline-flex items-center rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
+                                            Geçmiş
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <button data-edit-experience="@item.Id"
+                                                class="flex size-8 items-center justify-center rounded
+                                                           text-[#617589] hover:bg-gray-100 hover:text-primary"
+                                                title="Düzenle">
+                                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                                        </button>
+
+                                        <button data-delete-experience="@item.Id"
+                                                class="flex size-8 items-center justify-center rounded
+                                                           text-[#617589] hover:bg-red-50 hover:text-red-600"
+                                                title="Sil">
+                                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal Container -->
+<div id="experienceModalContainer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"></div>
+
+<script src="~/js/common/modal-manager.js"></script>
+<script>
+    const addExperienceUrl = '@Url.Action("AddModal", "Experiences", new { area = "Admin" })';
+    const editExperienceUrl = '@Url.Action("EditModal", "Experiences", new { area = "Admin" })';
+    const deleteExperienceUrl = '@Url.Action("DeleteModal", "Experiences", new { area = "Admin" })';
+
+    const experienceModal = new ModalManager('experienceModalContainer');
+
+    document.getElementById('openAddExperienceBtn')?.addEventListener('click', () => {
+        experienceModal.open(addExperienceUrl);
+    });
+
+    document.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-experience]');
+        if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-experience');
+            experienceModal.open(editExperienceUrl + '?id=' + encodeURIComponent(id));
+            return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-experience]');
+        if (deleteBtn) {
+            const id = deleteBtn.getAttribute('data-delete-experience');
+            experienceModal.open(deleteExperienceUrl + '?id=' + encodeURIComponent(id));
+        }
+    });
+</script>

@@ -1,0 +1,203 @@
+﻿
+@using System.Linq
+@using PortfolioAdmin.Areas.Admin.Extensions
+@using PortfolioAdmin.Areas.Admin.Models.ViewModels
+
+@model DashboardViewModel
+
+@{
+    Layout = "_AdminLayout";
+    var topSkill = Model.TopSkills?.OrderByDescending(x => x.ProficiencyPercent).FirstOrDefault();
+}
+
+<div class="flex-1 overflow-y-auto bg-background-light p-4 md:p-8 lg:p-10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
+
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <h2 class="text-3xl font-black tracking-tight text-[#111418] md:text-4xl">
+                    Kontrol Paneli
+                </h2>
+                <p class="text-base font-normal text-[#617589]">
+                    Tekrar hoş geldiniz. Portföyünüzde bugün neler oluyor.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="button"
+                        class="flex items-center justify-center gap-2 rounded-lg border border-[#dbe0e6] bg-white px-4 py-2.5
+                               text-sm font-medium text-[#111418] shadow-sm hover:bg-[#f8f9fa] transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    <span>Son 30 Gün</span>
+                </button>
+
+                <a class="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5
+                          text-sm font-bold text-white shadow-sm hover:bg-blue-600 transition-colors"
+                   href="@Url.Action("Index", "Home")">
+                    <span class="material-symbols-outlined text-[20px]">visibility</span>
+                    <span>Siteyi Görüntüle</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <!-- Toplam Proje -->
+            <div class="rounded-2xl border border-[#e7ecf2] bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-[#617589]">Toplam Proje</p>
+
+                    <div class="flex size-9 items-center justify-center rounded-lg bg-blue-100 text-blue-700 transition-transform hover:scale-105">
+                        <span class="material-symbols-outlined text-[20px]">folder</span>
+                    </div>
+                </div>
+                <p class="mt-2 text-2xl font-black text-[#111418]">@Model.TotalProjects</p>
+            </div>
+
+            <!-- Toplam Yetenek -->
+            <div class="rounded-2xl border border-[#e7ecf2] bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-[#617589]">Toplam Yetenek</p>
+
+                    <div class="flex size-9 items-center justify-center rounded-lg bg-purple-100 text-purple-700 transition-transform hover:scale-105">
+                        <span class="material-symbols-outlined text-[20px]">psychology</span>
+                    </div>
+                </div>
+                <p class="mt-2 text-2xl font-black text-[#111418]">@Model.TotalSkills</p>
+            </div>
+
+            <!-- Okunmamış Mesajlar -->
+            <div class="rounded-2xl border border-[#e7ecf2] bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-[#617589]">Okunmamış Mesajlar</p>
+
+                    <div class="flex size-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 transition-transform hover:scale-105">
+                        <span class="material-symbols-outlined text-[20px]">mail</span>
+                    </div>
+                </div>
+                <p class="mt-2 text-2xl font-black text-[#111418]">@Model.UnreadMessages</p>
+            </div>
+
+            <!-- Toplam Deneyim -->
+            <div class="rounded-2xl border border-[#e7ec2] bg-white p-6 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-[#617589]">Toplam Deneyim</p>
+
+                    <div class="flex size-9 items-center justify-center rounded-lg bg-amber-100 text-amber-700 transition-transform hover:scale-105">
+                        <span class="material-symbols-outlined text-[20px]">work</span>
+                    </div>
+                </div>
+                <p class="mt-2 text-2xl font-black text-[#111418]">@Model.TotalExperiences</p>
+            </div>
+
+        </div>
+
+        <!-- Content -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+            <!-- Recent Activity -->
+            <div class="lg:col-span-2 rounded-2xl border border-[#e7ecf2] bg-white p-6 shadow-sm">
+                <div class="mb-6 flex items-center justify-between">
+                    <h3 class="text-lg font-black text-[#111418]">Son Aktivite</h3>
+                    <span class="text-xs text-[#617589]">
+                        @((Model.RecentActivities?.Count ?? 0)) kayıt
+                    </span>
+                </div>
+
+                @if (Model.RecentActivities == null || !Model.RecentActivities.Any())
+                {
+                    <div class="rounded-xl border border-dashed border-[#dbe0e6] p-6 text-center">
+                        <p class="text-sm text-[#617589]">Henüz aktivite yok.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="space-y-3">
+                        @foreach (var a in Model.RecentActivities.OrderByDescending(x => x.CreatedAt).Take(8))
+                        {
+                            <div class="flex items-center justify-between rounded-xl border border-[#eef2f6] p-4 hover:bg-[#fafbfc] transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-10 rounded-xl flex items-center justify-center @DashboardExtensions.GetIconColorClassBy(a.Type)">
+                                        <span class="material-symbols-outlined text-[20px]">
+                                            @DashboardExtensions.GetIconBy(a.Type)
+                                        </span>
+                                    </div>
+
+                                    <div class="min-w-0">
+                                        <p class="truncate font-semibold text-[#111418]">@a.Title</p>
+                                        <p class="text-xs text-[#617589]">
+                                            @DashboardExtensions.GetTypeTextTr(a.Type)
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold @DashboardExtensions.GetStatusBadgeClassBy(a.Status)">
+                                        @DashboardExtensions.GetStatusTextTr(a.Status)
+                                    </span>
+
+                                    <span class="text-xs text-[#617589] whitespace-nowrap">
+                                        @a.CreatedAt.ToString("g")
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+
+            <!-- Top Skills -->
+            <div class="rounded-2xl border border-[#e7ecf2] bg-white p-6 shadow-sm">
+                <div class="mb-6">
+                    <h3 class="text-lg font-black text-[#111418]">Öne Çıkan Yetkinlikler</h3>
+
+                    @if (topSkill != null)
+                    {
+                        <p class="mt-1 text-sm text-[#617589]">
+                            En yüksek:
+                            <span class="font-semibold text-[#111418]">@topSkill.SkillName</span>
+                            • <span class="font-semibold text-[#111418]">@topSkill.ProficiencyPercent%</span>
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="mt-1 text-sm text-[#617589]">Henüz yetenek eklenmemiş.</p>
+                    }
+                </div>
+
+                @if (Model.TopSkills == null || !Model.TopSkills.Any())
+                {
+                    <div class="rounded-xl border border-dashed border-[#dbe0e6] p-6 text-center">
+                        <p class="text-sm text-[#617589]">Gösterilecek veri yok.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="space-y-4">
+                        @foreach (var s in Model.TopSkills.OrderByDescending(x => x.ProficiencyPercent).Take(6))
+                        {
+                            var pct = Math.Clamp(s.ProficiencyPercent, 0, 100);
+
+                            <div>
+                                <div class="mb-1 flex items-center justify-between">
+                                    <span class="text-sm font-semibold text-[#111418]">@s.SkillName</span>
+                                    <span class="text-sm font-black text-[#111418]">@pct%</span>
+                                </div>
+
+                                <div class="h-2 w-full rounded-full bg-[#f0f2f4]">
+                                    <div class="h-full rounded-full bg-primary"
+                                         style="width:@($"{pct}%")">
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

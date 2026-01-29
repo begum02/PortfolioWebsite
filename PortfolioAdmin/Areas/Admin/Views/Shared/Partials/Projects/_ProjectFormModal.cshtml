@@ -1,0 +1,184 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Projects
+@model ProjectFormModalVM
+
+<div id="projectModalRoot"
+     class="w-[520px] max-w-full transform rounded-xl bg-white p-6 shadow-xl transition-all border border-[#dbe0e6]">
+
+    <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-bold text-[#111418]">
+            @(Model.ProjectId == 0 ? "Yeni Proje Ekle" : "Projeyi Düzenle")
+        </h3>
+
+        <button type="button" data-modal-close
+                class="flex size-8 items-center justify-center rounded-full text-[#617589]
+                       hover:bg-[#f0f2f4]">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+    </div>
+
+    <form asp-action="Save" asp-controller="Projects" method="post" id="projectForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ProjectId" />
+
+        <div class="space-y-4">
+
+            <!-- PROJECT NAME -->
+            <div class="space-y-1.5">
+                <label class="text-sm font-medium text-[#111418]">Proje Adı</label>
+                <input asp-for="ProjectName"
+                       class="w-full rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm text-[#111418]
+                              placeholder-[#9ca3af] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                       placeholder="Örn: Portföy Web Sitesi" />
+                <span asp-validation-for="ProjectName" class="text-xs text-red-600"></span>
+            </div>
+
+            <!-- PROJECT CATEGORY -->
+            <div class="space-y-1.5">
+                <label class="text-sm font-medium text-[#111418]">Proje Kategorisi</label>
+                <div class="relative">
+                    <select asp-for="CategoryId"
+                            class="w-full appearance-none rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm
+                                   text-[#111418] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="">Kategori Seçiniz</option>
+                        @if (Model?.AllCategories != null)
+                        {
+                            foreach (var cat in Model.AllCategories)
+                            {
+                                <option value="@cat.Id">@cat.Name</option>
+                            }
+                        }
+                    </select>
+                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[20px] text-[#9ca3af]">
+                        expand_more
+                    </span>
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="space-y-1.5">
+                <label class="text-sm font-medium text-[#111418]">Açıklama</label>
+                <textarea asp-for="ProjectDescription"
+                          rows="3"
+                          class="w-full resize-none rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm text-[#111418]
+                                 placeholder-[#9ca3af] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                          placeholder="Proje hakkında kısa bir açıklama..."></textarea>
+            </div>
+
+            <!-- TECH STACK (Tom Select - FREE) -->
+            <div class="space-y-1.5">
+                <label class="text-sm font-medium text-[#111418]">Kullanılan Teknolojiler</label>
+
+                <select id="techStackSelect"
+                        name="SelectedTechStackIds"
+                        multiple
+                        autocomplete="off"
+                        class="w-full">
+                    @{
+                        var selected = (Model?.SelectedTechStackIds ?? new List<int>()).ToHashSet();
+                        if (Model?.AllTechStacks != null)
+                        {
+                            foreach (var tech in Model.AllTechStacks)
+                            {
+                                <option value="@tech.Id" selected="@(selected.Contains(tech.Id) ? "selected" : null)">
+                                    @tech.Name
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+
+            </div>
+
+
+            <!-- PROJECT STATUS -->
+            <div class="space-y-1.5">
+                <label class="text-sm font-medium text-[#111418]">Proje Durumu</label>
+                <div class="relative">
+                    <select asp-for="ProjectStatus"
+                            class="w-full appearance-none rounded-lg border border-[#dbe0e6] bg-white px-3 py-2.5 text-sm text-[#111418]
+                                   focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <option value="Published">Yayında</option>
+                        <option value="In Progress">Devam Ediyor</option>
+                        <option value="Archived">Arşivlendi</option>
+                        <option value="Maintenance">Bakımda</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[20px] text-[#9ca3af]">
+                        expand_more
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-6 flex items-center justify-end gap-3">
+            <button type="button" data-modal-close
+                    class="rounded-lg px-4 py-2 text-sm font-bold text-[#617589]
+                           hover:bg-[#f0f2f4] hover:text-[#111418] transition-colors">
+                Vazgeç
+            </button>
+
+            <button type="submit"
+                    class="rounded-lg bg-primary px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-blue-600
+                           transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                @(Model.ProjectId == 0 ? "Kaydet" : "Güncelle")
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* ✅ TomSelect'i light tasarıma kilitle (Tailwind renklerinle uyumlu) */
+    #projectModalRoot .ts-wrapper,
+    #projectModalRoot .ts-control {
+        background: #fff !important;
+        border-color: #dbe0e6 !important;
+        color: #111418 !important;
+        border-radius: .5rem !important;
+        min-height: 42px;
+    }
+
+        #projectModalRoot .ts-control input {
+            color: #111418 !important;
+        }
+
+        #projectModalRoot .ts-control .item {
+            background: rgba(19, 127, 236, .10) !important; /* primary/10 */
+            color: #137fec !important; /* primary */
+            border-radius: 9999px !important;
+        }
+
+    #projectModalRoot .ts-dropdown {
+        background: #fff !important;
+        border-color: #e6e9ee !important;
+        color: #111418 !important;
+    }
+
+        #projectModalRoot .ts-dropdown .option.active {
+            background: #f0f2f4 !important;
+        }
+</style>
+
+<script>
+    (function () {
+      const root = document.getElementById('projectModalRoot');
+      if (!root) return;
+
+      const el = root.querySelector('#techStackSelect');
+      if (!el || el.tomselect) return;
+
+      if (typeof TomSelect === "undefined") {
+        console.error("TomSelect yüklenmedi. _AdminLayout.cshtml içine tom-select css/js ekli olmalı.");
+        return;
+      }
+
+      new TomSelect(el, {
+        plugins: ['remove_button'],
+        create: true,
+        persist: false,
+        maxItems: null,
+        placeholder: 'Kullanılan teknolojileri seç'
+      });
+    })();
+</script>

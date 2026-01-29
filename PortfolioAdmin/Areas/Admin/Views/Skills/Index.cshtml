@@ -1,0 +1,225 @@
+﻿@model PortfolioAdmin.Areas.Admin.Models.ViewModels.Skills.SkillIndexVM
+
+@using PortfolioAdmin.Areas.Admin.Extensions
+@using PortfolioAdmin.Areas.Admin.Models
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .ui-font {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    }
+</style>
+
+<div class="ui-font flex-1 overflow-y-auto bg-background-light p-4 md:p-8 lg:p-10">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
+
+        <!-- Başlık -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <h2 class="text-3xl font-black tracking-tight text-[#111418] md:text-4xl">
+                    Yetenekler
+                </h2>
+                <p class="text-base font-normal text-[#617589]">
+                    Teknik yeteneklerinizi ve yetkinlik seviyelerinizi yönetin.
+                </p>
+            </div>
+
+            <button id="openAddSkillBtn"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5
+                           text-sm font-bold text-white shadow-sm hover:bg-blue-600 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                Yeni Yetenek Ekle
+            </button>
+        </div>
+
+        <!-- İstatistik Kartları -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+            <!-- Toplam Yetenek -->
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-blue-50 text-primary">
+                        <span class="material-symbols-outlined">data_usage</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">Toplam Yetenek</p>
+                </div>
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418]">
+                    @Model.TotalSkills
+                </p>
+            </div>
+
+            <!-- En Popüler Kategori -->
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+                        <span class="material-symbols-outlined">category</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">En Popüler Kategori</p>
+                </div>
+
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418] overflow-hidden text-ellipsis whitespace-nowrap">
+                    @Model.TopCategoryName
+                </p>
+
+                <p class="mt-1 text-sm text-[#617589]">
+                    @(Model.TopCategoryCount > 0 ? $"{Model.TopCategoryCount} yetenek" : "Henüz veri yok")
+                </p>
+            </div>
+
+            <!-- Ortalama Yetkinlik -->
+            <div class="rounded-xl border border-[#dbe0e6] bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="flex size-10 items-center justify-center rounded-lg bg-green-50 text-green-600">
+                        <span class="material-symbols-outlined">trending_up</span>
+                    </div>
+                    <p class="text-sm font-medium text-[#617589]">Ortalama Yetkinlik</p>
+                </div>
+
+                <p class="mt-2 text-2xl font-black tracking-tight text-[#111418]">
+                    %@Model.AverageProficiencyPercent
+                </p>
+
+                <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#f0f2f4]">
+                    <div class="h-full rounded-full bg-primary"
+                         style="width:@($"{Model.AverageProficiencyPercent}%")">
+                    </div>
+                </div>
+
+                <p class="mt-2 text-sm text-[#617589]">
+                    @(Model.TotalSkills == 0 ? "Henüz veri yok" : $"{Model.TotalSkills} yetenek üzerinden")
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Tablo Kartı -->
+        <div class="flex flex-col overflow-hidden rounded-xl border border-[#dbe0e6] bg-white shadow-sm">
+
+            <!-- Tablo -->
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[900px] text-left">
+                    <thead class="bg-[#f8f9fa]">
+                        <tr>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Yetenek Adı
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Kategori
+                            </th>
+                            <th class="w-1/4 px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Yetkinlik
+                            </th>
+                            <th class="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                Eklenme Tarihi
+                            </th>
+                            <th class="px-6 py-4 text-right text-xs font-semibold uppercase tracking-wider text-[#617589]">
+                                İşlemler
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-[#f0f2f4]">
+                        @foreach (var skill in Model.Skills)
+                        {
+                            <tr class="group transition-colors hover:bg-[#f8f9fa]">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="flex size-10 items-center justify-center rounded-lg @skill.GetCategoryBadgeClass()">
+                                            <span class="material-symbols-outlined text-primary">
+                                                @skill.GetCategoryIcon()
+                                            </span>
+                                        </div>
+                                        <p class="font-bold text-[#111418]">@skill.Name</p>
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium @skill.GetCategoryBadgeClass()">
+                                        @(skill.Category?.Name ?? "-")
+                                    </span>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1">
+                                        <div class="flex justify-between">
+                                            <span class="text-xs font-medium text-[#111418]">
+                                                @skill.ProficiencyLevel
+                                            </span>
+                                            <span class="text-xs font-medium text-[#617589]">
+                                                @skill.ProficiencyPercent%
+                                            </span>
+                                        </div>
+                                        <div class="h-2 w-full overflow-hidden rounded-full bg-[#f0f2f4]">
+                                            <div class="h-full rounded-full bg-primary transition-all duration-300"
+                                                 style="width:@($"{Math.Clamp(skill.ProficiencyPercent, 0, 100)}%")">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-4">
+                                    <p class="text-sm text-[#111418]">
+                                        @skill.CreatedAt.ToString("dd MMM yyyy")
+                                    </p>
+                                </td>
+
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2">
+                                        <button data-edit-skill="@skill.Id"
+                                                class="flex size-8 items-center justify-center rounded text-[#617589]
+                                                           hover:bg-gray-100 hover:text-primary">
+                                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                                        </button>
+
+                                        <button data-delete-skill="@skill.Id"
+                                                class="flex size-8 items-center justify-center rounded text-[#617589]
+                                                           hover:bg-red-50 hover:text-red-600">
+                                            <span class="material-symbols-outlined text-[18px]">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="skillModalContainer"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"></div>
+
+<!-- Scriptler (SECTION YOK) -->
+<script src="~/js/common/modal-manager.js"></script>
+<script>
+    const addUrl = '@Url.Action("AddModal", "Skills", new { area = "Admin" })';
+    const editUrl = '@Url.Action("EditModal", "Skills", new { area = "Admin" })';
+    const deleteUrl = '@Url.Action("DeleteModal", "Skills", new { area = "Admin" })';
+
+    const skillModal = new ModalManager('skillModalContainer');
+
+    document.getElementById('openAddSkillBtn')?.addEventListener('click', () => {
+        skillModal.open(addUrl);
+    });
+
+    document.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('[data-edit-skill]');
+        if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-skill');
+            skillModal.open(editUrl + '?id=' + encodeURIComponent(id));
+            return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-skill]');
+        if (deleteBtn) {
+            const id = deleteBtn.getAttribute('data-delete-skill');
+            skillModal.open(deleteUrl + '?id=' + encodeURIComponent(id));
+        }
+    });
+</script>

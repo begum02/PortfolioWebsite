@@ -1,0 +1,51 @@
+﻿@using PortfolioAdmin.Areas.Admin.Extensions
+@model List<PortfolioAdmin.Data.ServicesTable>
+
+@{
+    Layout = null;
+}
+
+<section class="py-20 lg:py-28 bg-[#f8f9fa] border-t border-[#e5e7eb]" id="services">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 md:text-center max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold tracking-tight text-[#111418] mb-4">Hizmetler</h2>
+            <p class="text-lg text-[#617589]">
+                Dijital ürününüzü geliştirmek için sunulan uzmanlık alanları.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var s in Model)
+                {
+                    <div class="bg-white p-8 rounded-xl border border-[#e5e7eb] shadow-sm
+                                        hover:border-primary/30 transition-all hover:shadow-md">
+
+                        <!-- ICON -->
+                        <div class="h-12 w-12 rounded-lg flex items-center justify-center mb-6
+                                            @s.GetIconBgClass()">
+                            <span class="material-symbols-outlined text-3xl @s.GetIconTextClass()">
+                                @s.GetIcon()
+                            </span>
+                        </div>
+
+                        <!-- TITLE -->
+                        <h3 class="text-xl font-bold text-[#111418] mb-3">
+                            @s.Name
+                        </h3>
+
+                        <!-- DESCRIPTION -->
+                        <p class="text-[#617589] text-sm leading-relaxed">
+                            @(!string.IsNullOrWhiteSpace(s.Description) ? s.Description : "-")
+                        </p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-[#617589]">Henüz servis eklenmemiş.</p>
+            }
+        </div>
+    </div>
+</section>

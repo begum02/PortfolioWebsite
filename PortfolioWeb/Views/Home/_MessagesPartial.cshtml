@@ -1,0 +1,70 @@
+﻿@* Dosya: PortfolioWeb/Views/Home/_MessagesPartial.cshtml *@
+@{
+    Layout = null;
+    var success = TempData["MessageSuccess"] as string;
+    var error = TempData["MessageError"] as string;
+}
+<section class="bg-[#f8f9fa] py-20 border-t border-[#e5e7eb]" id="contact">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-24">
+            <div class="flex flex-col justify-center">
+                <h2 class="text-3xl font-bold tracking-tight text-[#111418] mb-4">İletişime Geçin</h2>
+                <p class="text-lg text-[#617589] mb-8">
+                    Bir proje fikriniz mi var ya da sadece merhaba demek mi istiyorsunuz? Aşağıdaki formu doldurun; en kısa sürede size geri döneceğim. Şu anda yeni fırsatlara açığım.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-primary">
+                            <span class="material-symbols-outlined">mail</span>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-[#111418]">E-posta</h3>
+                            <p class="mt-1 text-[#617589]">aysebegumkoyuncu51@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-primary">
+                            <span class="material-symbols-outlined">location_on</span>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-[#111418]">Konum</h3>
+                            <p class="mt-1 text-[#617589]">Başakşehir, İstanbul</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-2xl border border-[#e5e7eb] bg-white p-6 sm:p-8 shadow-sm">
+                @*if (!string.IsNullOrEmpty(success))
+                {
+                    <div class="mb-4 rounded-md bg-green-50 border border-green-100 p-3 text-green-700">@success</div>
+                }
+                else if (!string.IsNullOrEmpty(error))
+                {
+                    <div class="mb-4 rounded-md bg-red-50 border border-red-100 p-3 text-red-700">@error</div>
+                }*@
+                <form asp-controller="Home" asp-action="Index" method="post" class="flex flex-col gap-5">
+                    @Html.AntiForgeryToken()
+                    <div>
+                        <label class="mb-2 block text-sm font-bold text-[#111418]" for="fullname">Adınız Soyadınız</label>
+                        <input name="FullName" id="fullname" required type="text" placeholder="Ad Soyad" class="block w-full rounded-lg border border-[#d1d5db] bg-white px-4 py-2.5 text-[#111418] placeholder:text-[#9ca3af] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm" />
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-bold text-[#111418]" for="email">E-posta Adresi</label>
+                        <input name="Email" id="email" required type="email" placeholder="eposta@orneginiz.com" class="block w-full rounded-lg border border-[#d1d5db] bg-white px-4 py-2.5 text-[#111418] placeholder:text-[#9ca3af] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm" />
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-bold text-[#111418]" for="subject">Konu</label>
+                        <input name="Subject" id="subject" type="text" placeholder="Konu" class="block w-full rounded-lg border border-[#d1d5db] bg-white px-4 py-2.5 text-[#111418] placeholder:text-[#9ca3af] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm" />
+                    </div>
+                    <div>
+                        <label class="mb-2 block text-sm font-bold text-[#111418]" for="message">Mesaj</label>
+                        <textarea name="Message" id="message" required rows="4" placeholder="Mesajınız..." class="block w-full rounded-lg border border-[#d1d5db] bg-white px-4 py-2.5 text-[#111418] placeholder:text-[#9ca3af] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary sm:text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="mt-2 w-full inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-blue-600 transition-colors">
+                        Mesaj Gönder
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

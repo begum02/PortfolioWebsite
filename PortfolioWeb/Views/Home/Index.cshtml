@@ -1,0 +1,142 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+
+
+    
+          @*   <section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="mx-auto mb-8 size-32 rounded-full border-4 border-white shadow-xl overflow-hidden">
+                        <div class="h-full w-full bg-cover bg-center" data-alt="User profile picture" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCBXlQ-m8GgWm6zCMQP_XdWr_H5IzeJ824bQKlIP9S0lnsI7ODexrWBGqMvUrJwAIFjWhfH2MXt-x2elRkipsygEbCVTg-g2AceM0w1cOdJekkmSLJIKF79Az2aZV13J-55pdEmav4rnXtuClmnYdwNKvw74MZ65-CXpoqUJtcw-OaUo9gplVLW1WNITJZOh1oIIDGzaKaEv_h1mG7DF2jaw8rH7bXmCABHXZX3yKlGbiXrG8EufoaKHbXPen57_mZ181eENY86mmUj&quot;);"></div>
+                    </div>
+                    <h1 class="mx-auto max-w-4xl text-4xl font-black tracking-tight text-[#111418] sm:text-5xl lg:text-6xl mb-6">
+                        Designing interfaces that <span class="text-primary">delight</span> and engineering systems that <span class="text-primary">scale</span>.
+                    </h1>
+                    <p class="mx-auto max-w-2xl text-lg text-[#617589] mb-10">
+                        Hi, I'm Alex. A Product Designer and Full Stack Developer. I build accessible, pixel-perfect, and performant web experiences for startups and established companies.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg hover:bg-blue-600 transition-colors" href="#projects">
+                            View My Work
+                            <span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+                        </a>
+                        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#f0f2f4] px-6 py-3 text-sm font-bold text-[#111418] hover:bg-[#e0e2e4] transition-colors" href="#">
+                            <span class="material-symbols-outlined text-[20px]">download</span>
+                            Download Resume
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="border-y border-[#f0f2f4] bg-[#fafafa] py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            </section>
+            <section class="py-20 lg:py-28 bg-white" id="about">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mx-auto max-w-3xl text-center">
+                        <h2 class="text-3xl font-bold tracking-tight text-[#111418] mb-8">About Me</h2>
+                        <p class="text-xl text-[#617589] leading-relaxed mb-6">
+                            I'm a multidisciplinary creator based in San Francisco. With a passion for clean code and intuitive design, I bridge the gap between aesthetics and functionality to help brands tell their stories through immersive web experiences.
+                        </p>
+                        <p class="text-xl text-[#617589] leading-relaxed">
+                            I believe in simplicity, clarity, and the power of technology to improve lives. When I'm not pushing pixels or writing logic, you can find me exploring new coffee shops, hiking in the mountains, or contributing to open-source projects.
+                        </p>
+                    </div>
+                </div>
+            </section> *@
+
+@* Dosya: PortfolioWeb/Views/Home/Index.cshtml (kısmi çağrılar) *@
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+
+        <!-- PROFIL FOTO -->
+        <div class="mx-auto mb-8 size-60 rounded-full border-4 border-white shadow-xl overflow-hidden">
+            <img src="/images/begum.png"
+                 alt="Begüm Koyuncu profil fotoğrafı"
+                 class="h-full w-full object-cover" />
+        </div>
+
+        <!-- BASLIK -->
+        <h1 class="mx-auto max-w-4xl text-4xl font-black tracking-tight text-[#111418] sm:text-5xl lg:text-6xl mb-6">
+            Kullanıcıları <span class="text-primary">etkileyen</span> arayüzler tasarlıyor,
+            <br class="hidden sm:block">
+            <span class="text-primary">ölçeklenebilir</span> sistemler geliştiriyorum.
+        </h1>
+
+        <!-- ACIKLAMA -->
+        <p class="mx-auto max-w-2xl text-lg text-[#617589] mb-10">
+            Merhaba, ben <strong>Begüm Koyuncu</strong>.
+            Kullanıcı deneyimine odaklanan, modern ve performanslı web uygulamaları geliştiren
+            bir Full Stack Developer ve arayüz tasarımcısıyım.
+        </p>
+
+        <!-- BUTONLAR -->
+@*         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#projects"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white shadow-lg hover:bg-blue-600 transition-colors">
+                Çalışmalarımı Gör
+                <span class="material-symbols-outlined text-[20px]">arrow_downward</span>
+            </a>
+
+            <a href="/files/Begum-Koyuncu-CV.pdf"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#f0f2f4] px-6 py-3 text-sm font-bold text-[#111418] hover:bg-[#e0e2e4] transition-colors">
+                <span class="material-symbols-outlined text-[20px]">download</span>
+                CV’yi İndir
+            </a>
+        </div> *@
+
+    </div>
+</section>
+
+<!-- DIVIDER SECTION -->
+<section class="border-y border-[#f0f2f4] bg-[#fafafa] py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- İstersen buraya logolar / istatistikler ekleyebilirsin -->
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="py-20 lg:py-28 bg-white" id="about">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-3xl text-center">
+
+            <h2 class="text-3xl font-bold tracking-tight text-[#111418] mb-8">
+                Hakkımda
+            </h2>
+
+            <p class="text-xl text-[#617589] leading-relaxed mb-6">
+                Yazılım geliştirme ve tasarımı bir araya getiren çok disiplinli bir geliştiriciyim.
+                Temiz kod, güçlü mimari ve sezgisel kullanıcı deneyimleri oluşturmaya odaklanıyorum.
+            </p>
+
+            <p class="text-xl text-[#617589] leading-relaxed">
+                Sadelik, sürdürülebilirlik ve kullanıcı odaklı düşünce benim için temel prensiplerdir.
+                Kod yazmadığım zamanlarda yeni teknolojileri araştırmayı, kendimi geliştirmeyi
+                ve açık kaynak projelere katkı sağlamayı seviyorum.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+@{
+    var projects = ViewData["Projects"] as List<PortfolioAdmin.Data.ProjectsTable>;
+    var experiences = ViewData["Experiences"] as List<PortfolioAdmin.Data.ExperiencesTable>;
+    var services = ViewData["Services"] as List<PortfolioAdmin.Data.ServicesTable>;
+    var skills = ViewData["Skills"] as List<PortfolioAdmin.Data.SkillsTable>;
+}
+
+
+@await Html.PartialAsync("~/Views/Home/_ServicesPartial.cshtml", services)
+@await Html.PartialAsync("~/Views/Home/_SkillsPartial.cshtml", skills)
+@await Html.PartialAsync("~/Views/Home/_ProjectsPartial.cshtml", projects)
+@await Html.PartialAsync("~/Views/Home/_ExperiencesPartial.cshtml", experiences)
+
+@await Html.PartialAsync("~/Views/Home/_MessagesPartial.cshtml")
+
+@* (Hızlı debug - kaç kayıt geldiğini görmek isterseniz) *@
+<div class="sr-only">Skills loaded: @(skills?.Count ?? 0)</div>
+
+           

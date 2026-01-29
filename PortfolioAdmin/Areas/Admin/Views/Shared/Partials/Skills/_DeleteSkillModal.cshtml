@@ -1,0 +1,59 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Skills
+@model DeleteSkillModalVM
+
+<div class="w-full max-w-md rounded-xl bg-white shadow-xl border border-[#e6e9ee] overflow-hidden">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[#e6e9ee]">
+        <h3 class="text-lg font-bold text-[#111418]">
+            Yeteneği Sil
+        </h3>
+
+        <button type="button"
+                data-modal-close
+                class="flex size-8 items-center justify-center rounded-full
+                       text-[#617589] hover:bg-[#f0f2f4] hover:text-[#111418]
+                       transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="px-6 py-5">
+        <p class="text-sm text-[#617589] leading-relaxed">
+            <span class="font-semibold text-[#111418]">
+                "@Model.SkillName"
+            </span>
+            adlı yeteneği silmek istediğinize emin misiniz?
+            <br />
+            <span class="text-red-600 font-medium">
+                Bu işlem geri alınamaz.
+            </span>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="px-6 py-4 bg-[#f6f7f8] border-t border-[#e6e9ee]
+                flex items-center justify-end gap-3">
+
+        <button type="button"
+                data-modal-close
+                class="rounded-lg px-4 py-2 text-sm font-bold text-[#617589]
+                       hover:bg-[#f0f2f4] hover:text-[#111418]
+                       transition-colors">
+            Vazgeç
+        </button>
+
+        <form asp-action="Delete" asp-controller="Skills" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.SkillId" />
+
+            <button type="submit"
+                    class="rounded-lg px-5 py-2 text-sm font-bold text-white
+                           bg-red-600 hover:bg-red-700
+                           shadow-sm transition-colors">
+                Sil
+            </button>
+        </form>
+    </div>
+</div>

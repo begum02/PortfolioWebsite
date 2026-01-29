@@ -1,0 +1,173 @@
+﻿@using System.Linq
+@model List<PortfolioAdmin.Data.MessagesTable>
+
+@{
+    Layout = "_AdminLayout";
+    var items = Model ?? new List<PortfolioAdmin.Data.MessagesTable>();
+
+    int total = items.Count;
+    int unread = items.Count(x => !x.IsRead);
+}
+
+<div class="mx-auto w-full max-w-6xl">
+    <div class="flex items-center justify-between mb-6 pt-6">
+        <div>
+            <h1 class="text-3xl font-black text-[#111418]">Mesaj Kutusu</h1>
+            <p class="mt-1 text-sm text-[#617589]">Gelen mesajlarınızı görüntüleyin ve yönetin.</p>
+        </div>
+    </div>
+
+    <!-- Özet kartları -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-6">
+        <div class="rounded-xl border border-[#e6edf2] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined">mail</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-[#617589]">Toplam Mesaj</p>
+                    <p class="mt-2 text-2xl font-bold text-[#111418]">@total</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-xl border border-[#e6edf2] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined">mark_email_unread</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-[#617589]">Okunmamış</p>
+                    <p class="mt-2 text-2xl font-bold text-[#111418]">@unread</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-xl border border-[#e6edf2] bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="size-10 rounded-lg bg-green-50 text-green-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined">done_all</span>
+                </div>
+                <div>
+                    <p class="text-sm font-medium text-[#617589]">Okunan</p>
+                    <p class="mt-2 text-2xl font-bold text-[#111418]">@Math.Max(0, total - unread)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tablo -->
+    <div class="rounded-xl border border-[#e6edf2] bg-white p-0 shadow-sm overflow-hidden">
+        <div class="w-full overflow-x-auto">
+            <table class="w-full min-w-[900px] text-left">
+                <thead class="bg-[#fafbfc]">
+                    <tr>
+                        <th class="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#617589]">Gönderen</th>
+                        <th class="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#617589]">Konu</th>
+                        <th class="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#617589]">Alınma Tarihi</th>
+                        <th class="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-right text-[#617589]">İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-[#f0f2f4]">
+                    @foreach (var msg in items.OrderByDescending(x => x.CreatedAt))
+                    {
+                        var initials = string.Join("", (msg.FullName ?? "")
+                        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                        .Take(2)
+                        .Select(s => char.ToUpperInvariant(s[0])));
+
+                        <tr class="hover:bg-[#fbfcfd]">
+                            <!-- Gönderen -->
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="size-10 rounded-lg flex items-center justify-center bg-[#f5f8fa] border border-[#e6edf2] text-[#617589] font-semibold text-sm">
+                                        @(!string.IsNullOrWhiteSpace(initials) ? initials : "—")
+                                    </div>
+
+                                    <div>
+                                        <div class="text-sm @(msg.IsRead ? "font-semibold text-[#111418]" : "font-black text-[#111418]")">
+                                            @msg.FullName
+                                            @if (!msg.IsRead)
+                                            {
+                                                <span class="ml-2 inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+                                                    Okunmadı
+                                                </span>
+                                            }
+                                        </div>
+                                        <div class="text-xs text-[#9aa7b2]">@msg.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Konu -->
+                            <td class="px-6 py-4">
+                                <div class="text-sm font-semibold text-[#111418] line-clamp-1">
+                                    @msg.Subject
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(msg.Subject))
+                                {
+                                    <div class="text-xs text-[#9aa7b2] line-clamp-1">
+                                        @msg.Content
+                                    </div>
+                                }
+                            </td>
+
+                            <!-- Tarih -->
+                            <td class="px-6 py-4 text-sm text-[#617589]">
+                                @msg.CreatedAt.ToString("MMM dd, yyyy")
+                            </td>
+
+                            <!-- İşlemler -->
+                            <td class="px-6 py-4 text-right">
+                                <div class="inline-flex items-center gap-2">
+                                    <button data-view-message="@msg.Id"
+                                            class="flex size-8 items-center justify-center rounded text-[#617589] hover:bg-gray-100 hover:text-primary"
+                                            title="Görüntüle">
+                                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                                    </button>
+
+                                    <button data-delete-message="@msg.Id"
+                                            class="flex size-8 items-center justify-center rounded text-[#617589] hover:bg-red-50 hover:text-red-600"
+                                            title="Sil">
+                                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal container (AJAX ile doldurulacak) -->
+<div id="messageModalContainer" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+</div>
+
+@Html.AntiForgeryToken()
+
+<script src="~/js/common/modal-manager.js"></script>
+<script>
+    const viewUrl = '@Url.Action("ViewModal", "Messages", new { area = "Admin" })';
+    const deleteUrl = '@Url.Action("DeleteModal", "Messages", new { area = "Admin" })';
+
+    const messageModal = new ModalManager('messageModalContainer');
+
+    document.addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('[data-view-message]');
+        if (viewBtn) {
+            const id = viewBtn.getAttribute('data-view-message');
+            // ✅ AJAX YOK: ViewModal içine girince okundu yapılacak
+            messageModal.open(viewUrl + '?id=' + encodeURIComponent(id));
+            return;
+        }
+
+        const deleteBtn = e.target.closest('[data-delete-message]');
+        if (deleteBtn) {
+            const id = deleteBtn.getAttribute('data-delete-message');
+            messageModal.open(deleteUrl + '?id=' + encodeURIComponent(id));
+        }
+    });
+</script>

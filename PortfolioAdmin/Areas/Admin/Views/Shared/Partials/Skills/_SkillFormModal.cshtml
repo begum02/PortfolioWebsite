@@ -1,0 +1,103 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Skills
+@model SkillFormModalVM
+
+<form asp-action="Save" asp-controller="Skills" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="SkillId" />
+
+    <div class="relative w-full min-w-[340px] max-w-[460px]
+                rounded-xl bg-white p-6 shadow-xl border border-[#e6e9ee]">
+
+        <!-- Close -->
+        <button data-modal-close
+                type="button"
+                class="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full
+                       text-[#617589] hover:bg-[#f0f2f4] hover:text-[#111418] transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+
+        <!-- Title -->
+        <h3 class="mb-6 text-lg font-bold text-[#111418]">
+            @(Model.SkillId == 0 ? "Yeni Yetenek Ekle" : "Yeteneği Düzenle")
+        </h3>
+
+        <div class="flex flex-col gap-5">
+
+            <!-- Skill Name -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-semibold uppercase tracking-wide text-[#617589]">
+                    Yetenek Adı
+                </label>
+
+                <input asp-for="SkillName"
+                       class="h-10 w-full rounded-lg border border-[#dbe0e6] bg-white px-3
+                              text-sm font-medium text-[#111418] placeholder-[#9ca3af]
+                              focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                       placeholder="Örn: React Native" />
+
+                <span asp-validation-for="SkillName" class="text-xs text-red-600"></span>
+            </div>
+
+            <!-- Category -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs font-semibold uppercase tracking-wide text-[#617589]">
+                    Kategori
+                </label>
+
+                <select asp-for="CategoryId"
+                        class="h-10 w-full rounded-lg border border-[#dbe0e6] bg-white px-3
+                               text-sm font-medium text-[#111418]
+                               focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+
+                    <option value="">Kategori Seçiniz</option>
+                    @foreach (var category in ViewBag.SkillCategories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+
+                <span asp-validation-for="CategoryId" class="text-xs text-red-600"></span>
+            </div>
+
+            <!-- Proficiency -->
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-semibold uppercase tracking-wide text-[#617589]">
+                        Yetkinlik (%)
+                    </label>
+
+                    <span id="proficiencyValue"
+                          class="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary">
+                        %@Model.ProficiencyPercent
+                    </span>
+                </div>
+
+                <input asp-for="ProficiencyPercent"
+                       type="range"
+                       min="0"
+                       max="100"
+                       class="h-1.5 w-full cursor-pointer appearance-none rounded-full
+                              bg-[#f0f2f4] accent-primary"
+                       oninput="document.getElementById('proficiencyValue').innerText='%' + this.value" />
+
+                <span asp-validation-for="ProficiencyPercent" class="text-xs text-red-600"></span>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-4 flex items-center justify-end gap-3">
+                <button type="button"
+                        data-modal-close
+                        class="rounded-lg px-4 py-2 text-sm font-bold text-[#617589]
+                               hover:bg-[#f0f2f4] hover:text-[#111418] transition-colors">
+                    Vazgeç
+                </button>
+
+                <button type="submit"
+                        class="rounded-lg bg-primary px-6 py-2 text-sm font-bold text-white
+                               shadow-sm hover:bg-blue-600 transition-colors">
+                    @(Model.SkillId == 0 ? "Kaydet" : "Güncelle")
+                </button>
+            </div>
+        </div>
+    </div>
+</form>

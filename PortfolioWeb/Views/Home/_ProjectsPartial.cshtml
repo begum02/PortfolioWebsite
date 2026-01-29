@@ -1,0 +1,76 @@
+﻿@model List<PortfolioAdmin.Data.ProjectsTable>
+@using PortfolioAdmin.Areas.Admin.Extensions
+@{
+    Layout = null;
+}
+
+<section class="py-20 lg:py-28 bg-[#f8f9fa] border-t border-[#e5e7eb]" id="projects">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight text-[#111418]">Öne Çıkan Projeler</h2>
+                <p class="mt-2 text-[#617589]">Çalıştığım son projelerden seçkiler.</p>
+            </div>
+            <a class="hidden md:inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-blue-700" href="#projects">
+                Tüm Projeleri Gör
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var project in Model)
+                {
+                    <div class="group flex flex-col overflow-hidden rounded-xl border border-[#e5e7eb] bg-white shadow-sm transition-all hover:shadow-md hover:border-primary/50">
+                     @*    <div class="aspect-video w-full  flex items-center justify-center  transition-colors   @project.GetIconColorClassByCategory()">
+                            <span class="material-symbols-outlined text-6xl text-blue-500">@(project.ProjectIcon ?? "grid_view")</span>
+                        </div> *@
+
+                        <div class="aspect-video w-full flex items-center justify-center transition-colors
+                    @project.GetIconColorClassByCategory()">
+                            <span class="material-symbols-outlined text-6xl">
+                                @project.GetIconByCategory()
+                            </span>
+                        </div>
+
+                        <div class="flex flex-1 flex-col p-6">
+                            <div class="mb-4 flex items-center justify-between">
+                                <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                                    @(project.Category?.Name ?? "Genel")
+                                </span>
+                                <span class="material-symbols-outlined text-[#9ca3af] group-hover:text-primary">arrow_outward</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-[#111418]">@project.ProjectName</h3>
+
+                            <p class="mt-2 flex-1 text-sm text-[#617589]">
+                                @(string.IsNullOrWhiteSpace(project.ProjectDescription) ? "-" : project.ProjectDescription)
+                            </p>
+
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                @foreach (var tech in project.TechStacks ?? Enumerable.Empty<PortfolioAdmin.Data.TechStackTable>())
+                                {
+                                    <span class="inline-flex items-center rounded border border-[#e5e7eb] bg-white px-2 py-1 text-xs font-medium text-[#111418]">
+                                        @tech.Name
+                                    </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-[#617589]">Henüz proje bulunmuyor.</p>
+            }
+        </div>
+
+        <div class="mt-12 text-center md:hidden">
+            <a class="inline-flex items-center gap-1 text-sm font-bold text-primary hover:text-blue-700" href="#projects">
+                Tüm Projeleri Gör
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</section>

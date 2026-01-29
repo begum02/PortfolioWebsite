@@ -1,0 +1,58 @@
+﻿@using PortfolioAdmin.Areas.Admin.Models.ViewModels.Projects
+@model DeleteProjectModalVM
+
+<div class="w-[420px] max-w-full overflow-hidden rounded-xl bg-white shadow-xl
+            border border-[#e6e9ee]">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[#f0f2f4]">
+        <h3 class="text-lg font-bold text-[#111418]">
+            Projeyi Sil
+        </h3>
+
+        <button type="button" data-modal-close
+                class="flex size-8 items-center justify-center rounded-full
+                       text-[#617589] hover:bg-[#f0f2f4] transition-colors">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+    </div>
+
+    <!-- Body -->
+    <div class="px-6 py-5">
+        <p class="text-sm text-[#617589] leading-relaxed">
+            <span class="font-semibold text-[#111418]">
+                "@Model.ProjectName"
+            </span>
+            adlı projeyi silmek istediğinize emin misiniz?
+            <br />
+            <span class="text-red-600 font-medium">
+                Bu işlem geri alınamaz.
+            </span>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-end gap-3 px-6 py-4
+                bg-[#f8f9fa] border-t border-[#f0f2f4]">
+
+        <button type="button" data-modal-close
+                class="rounded-lg px-4 py-2 text-sm font-bold
+                       text-[#617589] hover:bg-white hover:text-[#111418]
+                       transition-colors">
+            Vazgeç
+        </button>
+
+        <form asp-action="Delete" asp-controller="Projects" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ProjectId" />
+
+            <button type="submit"
+                    class="rounded-lg bg-red-500 px-5 py-2 text-sm font-bold text-white
+                           shadow-sm hover:bg-red-600 transition-colors
+                           flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+                Sil
+            </button>
+        </form>
+    </div>
+</div>
